@@ -45,8 +45,12 @@ jobs:
       - run: npx biome check .
       - run: npm test
 
+      # gh-pages は別のクローンを作って push するため、checkout が設定した認証情報は使われない。
+      # そのため、トークンを埋め込んだ URL を -r で渡す。
       - name: Build and deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npm run deploy
+          npm run deploy -- \
+            -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
