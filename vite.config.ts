@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import pkg from './package.json';
+import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig(({ mode }) => {
   // GitHub Pages (https://sprout2000.github.io/nenrei/) 向けのビルド(--mode github)だけ
