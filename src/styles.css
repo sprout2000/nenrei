@@ -3,7 +3,7 @@
   --card: #fff;
   --text: #2b2622;
   --sub: #6b625a;
-  --accent: #c2410c;
+  --accent: #cf2a56;
   --on-accent: #fff;
   --border: #e6e0d8;
   color-scheme: light dark;
@@ -14,8 +14,8 @@
     --card: #231f1b;
     --text: #efe9e2;
     --sub: #aaa095;
-    --accent: #ff9a5c;
-    --on-accent: #2b1204;
+    --accent: #ff8fa3;
+    --on-accent: #2a0b14;
     --border: #3a342d;
   }
 }
