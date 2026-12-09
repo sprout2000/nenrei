@@ -90,4 +90,10 @@ describe('Menu', () => {
     await user.click(btn);
     expect(forceReload).toHaveBeenCalledTimes(1);
   });
+
+  it('Escape 以外のキーでは閉じない', async () => {
+    const user = await openDrawer();
+    await user.keyboard('a{Enter}');
+    expect(screen.getByRole('dialog', { name: 'メニュー' })).toBeInTheDocument();
+  });
 });

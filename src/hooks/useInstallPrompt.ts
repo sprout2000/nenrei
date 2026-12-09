@@ -52,7 +52,7 @@ const rememberDismiss = () => writeStorage(DISMISS_KEY, String(Date.now()));
 
 /** インストールを促すトーストの表示可否と操作を返す */
 export function useInstallPrompt() {
-  const event = useSyncExternalStore(subscribe, getSnapshot, () => null);
+  const event = useSyncExternalStore(subscribe, getSnapshot);
   const [hidden, setHidden] = useState(dismissedRecently);
 
   const dismiss = () => {

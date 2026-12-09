@@ -163,4 +163,11 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: '8' })).not.toHaveClass('today');
     vi.useRealTimers();
   });
+
+  it('Escape 以外のキーでは閉じない', async () => {
+    const { user } = setup();
+    await user.click(trigger());
+    await user.keyboard('a');
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
 });
