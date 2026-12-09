@@ -16,3 +16,16 @@ npm run test:watch # 監視モード
 - テストは `src/__tests__/` にあります（Vitest + Testing Library）。
 - インストールは HTTPS または localhost で可能です。
 - アイコンは `public/` にあります。差し替えるときは同名のファイルを置き換えてください。
+
+## リリース
+
+`main` に反映したあと、`package.json` の version と同じ名前のタグ(例: `v7.0.9`)を push すると、
+GitHub Actions がチェック(Biome・テスト・ビルド)を通したうえで GitHub Pages へデプロイします。
+
+```bash
+git checkout main && git pull
+git tag v7.0.9
+git push origin v7.0.9
+```
+
+手元から直接デプロイする場合は、従来どおり `npm run deploy` です。

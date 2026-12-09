@@ -1,0 +1,52 @@
+name: Deploy
+
+# v* タグ(例: v7.0.9)を push すると、GitHub Pages(gh-pages ブランチ)へデプロイする
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # gh-pages ブランチへ push するために必要
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check that the tag is on main
+        run: |
+          if ! git branch -r --contains "$GITHUB_SHA" | grep -q "origin/main"; then
+            echo "::error::$GITHUB_REF_NAME is not on main. Merge to main before tagging."
+            exit 1
+          fi
+
+      - name: Check that the tag matches package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($version)."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npx biome check .
+      - run: npm test
+
+      - name: Build and deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm run deploy
