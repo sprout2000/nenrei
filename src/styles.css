@@ -119,9 +119,9 @@ dd { margin: 0; font-weight: 600; }
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 12px;
   padding: calc(env(safe-area-inset-top) + 20px) 16px 20px;
-  /* アイコンの肌色・オレンジ・ピンクをモチーフにした背景 */
-  background: linear-gradient(135deg, #ffe08a, #ffb27a 55%, #f78fb3);
-  color: #3b2417;
+  /* アイコンのピンクを中心に、肌色とオレンジをなじませた背景 */
+  background: linear-gradient(135deg, #ffd9a8, #ff9bb8 50%, #f2678f);
+  color: #3b1a24;
 }
 /* アイコンの3人(水色・ピンク・オレンジ)をモチーフにした装飾 */
 .banner::after {
