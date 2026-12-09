@@ -47,6 +47,13 @@ export default defineConfig(({ mode }) => {
               form_factor: 'narrow',
               label: '生年月日から年齢と干支を表示',
             },
+            {
+              src: 'screenshot-wide.png',
+              sizes: '1280x720',
+              type: 'image/png',
+              form_factor: 'wide',
+              label: '生年月日から年齢と干支を表示',
+            },
           ],
         },
       }),

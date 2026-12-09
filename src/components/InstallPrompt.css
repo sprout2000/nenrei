@@ -1,0 +1,38 @@
+.install-toast {
+  position: fixed;
+  z-index: 90; /* メニュー(100)・QRダイアログ(110)より下 */
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  width: calc(100% - 24px);
+  max-width: 456px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  animation: install-toast-in 0.25s ease-out;
+}
+@keyframes install-toast-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-toast { animation: none; }
+}
+
+.install-toast img { border-radius: 10px; flex: none; }
+.install-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.install-text strong { font-size: 0.95rem; }
+.install-text span { font-size: 0.78rem; color: var(--sub); }
+
+.install-btn { flex: none; padding: 8px 12px; font-size: 0.9rem; }
+.install-close {
+  flex: none; width: 32px; height: 32px; padding: 0;
+  background: transparent; color: var(--sub); font-size: 1.2rem; line-height: 1;
+}
