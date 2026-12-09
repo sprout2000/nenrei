@@ -126,11 +126,14 @@ dd { margin: 0; font-weight: 600; }
   background: linear-gradient(135deg, #2f5fd0, #1f3f9a);
   color: #fff;
 }
-/* 白いリングの装飾 */
+/* アイコンの3人(水色・ピンク・オレンジ)をモチーフにした装飾 */
 .banner::after {
-  content: ''; position: absolute; z-index: 0; right: -36px; bottom: -48px;
-  width: 128px; height: 128px; border-radius: 50%; pointer-events: none;
-  border: 14px solid rgba(255, 255, 255, 0.18);
+  content: ''; position: absolute; z-index: 0; right: -8px; top: -12px;
+  width: 140px; height: 140px; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(48, 208, 240, 0.55) 0 28px, transparent 29px),
+    radial-gradient(circle at 68% 38%, rgba(224, 48, 128, 0.45) 0 28px, transparent 29px),
+    radial-gradient(circle at 50% 74%, rgba(240, 96, 16, 0.45) 0 22px, transparent 23px);
 }
 .banner > * { position: relative; z-index: 1; }
 .banner img { border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
