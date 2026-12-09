@@ -1,20 +1,22 @@
 :root {
-  --bg: #f5f7fb;
+  --bg: #f7f5f2;
   --card: #fff;
-  --text: #1c2333;
-  --sub: #5c667a;
-  --accent: #2f5fd0;
-  --border: #dde3ee;
+  --text: #2b2622;
+  --sub: #6b625a;
+  --accent: #c2410c;
+  --on-accent: #fff;
+  --border: #e6e0d8;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #12151c;
-    --card: #1b2029;
-    --text: #e8ecf4;
-    --sub: #9aa5ba;
-    --accent: #7ea2ff;
-    --border: #2b3342;
+    --bg: #181512;
+    --card: #231f1b;
+    --text: #efe9e2;
+    --sub: #aaa095;
+    --accent: #ff9a5c;
+    --on-accent: #2b1204;
+    --border: #3a342d;
   }
 }
 * { box-sizing: border-box; }
@@ -47,7 +49,7 @@ input[type='date'] {
 }
 button {
   font: inherit; padding: 10px 14px; border: 0; border-radius: 10px;
-  background: var(--accent); color: #fff; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); cursor: pointer;
 }
 .error { color: #d33; margin: 8px 0 0; font-size: 0.9rem; }
 .hero { text-align: center; }
@@ -86,7 +88,7 @@ dd { margin: 0; font-weight: 600; }
   background: transparent; color: var(--text); padding: 8px 0; border-radius: 8px; text-align: center;
 }
 .dp-day.today { outline: 1px solid var(--accent); }
-.dp-day.sel { background: var(--accent); color: #fff; }
+.dp-day.sel { background: var(--accent); color: var(--on-accent); }
 
 /* ---- ハンバーガーメニュー ---- */
 .menu-btn {
