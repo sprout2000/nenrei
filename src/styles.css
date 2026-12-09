@@ -1,26 +1,26 @@
 :root {
-  --bg: #f7f5f2;
+  --bg: #f5f7fb;
   --card: #fff;
-  --text: #2b2622;
-  --sub: #6b625a;
+  --text: #1c2333;
+  --sub: #5c667a;
   --accent: #2f5fd0; /* 塗り(選択中の日付など) */
   --on-accent: #ffffff; /* 塗りの上の文字 */
   --accent-display: #2f5fd0; /* 大きな数字(年齢) */
   --accent-ink: #2f5fd0; /* 小さな文字・枠線 */
-  --border: #e6e0d8;
+  --border: #dde3ee;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #181512;
-    --card: #231f1b;
-    --text: #efe9e2;
-    --sub: #aaa095;
+    --bg: #12151c;
+    --card: #1b2029;
+    --text: #e8ecf4;
+    --sub: #9aa5ba;
     --accent: #7ea2ff;
     --on-accent: #0f1a38;
     --accent-display: #7ea2ff;
     --accent-ink: #7ea2ff;
-    --border: #3a342d;
+    --border: #2b3342;
   }
 }
 * { box-sizing: border-box; }

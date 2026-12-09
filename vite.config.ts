@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
           start_url: base,
           scope: base,
           display: 'standalone',
-          background_color: '#f7f5f2',
+          background_color: '#f5f7fb',
           theme_color: '#2f5fd0',
           icons: [
             { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
