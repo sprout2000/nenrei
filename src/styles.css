@@ -35,6 +35,7 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
   min-height: 100vh;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: 100dvh 非対応ブラウザ向けのフォールバック */
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -213,8 +214,7 @@ dd {
   font-size: 0.85rem;
   min-width: 40px;
 }
-.dp-nav-btn:disabled,
-.dp-day:disabled {
+.dp-nav-btn:disabled {
   opacity: 0.3;
   cursor: default;
 }
@@ -243,6 +243,10 @@ dd {
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
+}
+.dp-day:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 /* ---- ハンバーガーメニュー ---- */

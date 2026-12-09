@@ -1,5 +1,5 @@
 import { QRCodeSVG } from "qrcode.react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
 import { APP_ICON } from "../lib/assets";
 import { forceReload } from "../lib/reload";
 
@@ -47,6 +47,11 @@ export default function Menu() {
   const open = view === "drawer";
   const showQR = view === "qr";
 
+  // 背景そのものを押したときだけ閉じる（内側のクリックでは閉じない）
+  const closeOnBackdrop = (e: MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) setView("closed");
+  };
+
   useEffect(() => {
     if (view === "closed") return;
     const onKey = (e: KeyboardEvent) => {
@@ -71,13 +76,13 @@ export default function Menu() {
       </button>
 
       {open && (
-        <div className="drawer-backdrop" onClick={() => setView("closed")}>
-          <nav
-            className="drawer"
-            role="dialog"
-            aria-label="メニュー"
-            onClick={(e) => e.stopPropagation()}
-          >
+        // biome-ignore lint/a11y/noStaticElementInteractions: 背景クリックで閉じるのは補助操作。キーボードは Escape と「閉じる」で閉じられる
+        <div
+          className="drawer-backdrop"
+          role="presentation"
+          onClick={closeOnBackdrop}
+        >
+          <nav className="drawer" role="dialog" aria-label="メニュー">
             <div className="banner">
               <img src={APP_ICON} alt="" width={56} height={56} />
               <div>
@@ -111,13 +116,17 @@ export default function Menu() {
       )}
 
       {showQR && (
-        <div className="modal-backdrop" onClick={() => setView("closed")}>
+        // biome-ignore lint/a11y/noStaticElementInteractions: 背景クリックで閉じるのは補助操作。キーボードは Escape と「閉じる」で閉じられる
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={closeOnBackdrop}
+        >
           <div
             className="modal"
             role="dialog"
             aria-modal="true"
             aria-label="このアプリを共有"
-            onClick={(e) => e.stopPropagation()}
           >
             <h2>このアプリを共有</h2>
             <QRCodeSVG value={SHARE_URL} size={220} marginSize={4} />

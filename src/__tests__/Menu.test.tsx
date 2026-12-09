@@ -7,6 +7,12 @@ vi.mock("../lib/reload", () => ({ forceReload: vi.fn() }));
 
 import { forceReload } from "../lib/reload";
 
+const query = (selector: string) => {
+  const el = document.querySelector(selector);
+  if (!el) throw new Error(`${selector} が見つかりません`);
+  return el;
+};
+
 const openBtn = () => screen.getByRole("button", { name: "メニューを開く" });
 
 async function openDrawer() {
@@ -37,7 +43,7 @@ describe("Menu", () => {
     expect(
       screen.getByRole("dialog", { name: "メニュー" }),
     ).toBeInTheDocument();
-    await user.click(document.querySelector(".drawer-backdrop")!);
+    await user.click(query(".drawer-backdrop"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
@@ -76,7 +82,7 @@ describe("Menu", () => {
     expect(
       screen.getByRole("dialog", { name: "このアプリを共有" }),
     ).toBeInTheDocument();
-    await user.click(document.querySelector(".modal-backdrop")!);
+    await user.click(query(".modal-backdrop"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     await share();
