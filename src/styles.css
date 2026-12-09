@@ -3,10 +3,10 @@
   --card: #fff;
   --text: #2b2622;
   --sub: #6b625a;
-  --accent: #f48fb1; /* 塗り(選択中の日付など) */
+  --accent: #f48f9d; /* 塗り(選択中の日付など) */
   --on-accent: #3b1a24; /* 塗りの上の文字 */
-  --accent-display: #e4577f; /* 大きな数字(年齢) */
-  --accent-ink: #c2275a; /* 小さな文字・枠線 */
+  --accent-display: #e45763; /* 大きな数字(年齢) */
+  --accent-ink: #c2273b; /* 小さな文字・枠線 */
   --border: #e6e0d8;
   color-scheme: light dark;
 }
@@ -16,10 +16,10 @@
     --card: #231f1b;
     --text: #efe9e2;
     --sub: #aaa095;
-    --accent: #ff8fa3;
+    --accent: #ff918f;
     --on-accent: #2a0b14;
-    --accent-display: #ff8fa3;
-    --accent-ink: #ff8fa3;
+    --accent-display: #ff918f;
+    --accent-ink: #ff918f;
     --border: #3a342d;
   }
 }
@@ -124,7 +124,7 @@ dd { margin: 0; font-weight: 600; }
   display: flex; align-items: center; gap: 12px;
   padding: calc(env(safe-area-inset-top) + 20px) 16px 20px;
   /* アイコンのピンクを中心に、肌色とオレンジをなじませた背景 */
-  background: linear-gradient(135deg, #ffd9a8, #ff9bb8 50%, #f2678f);
+  background: linear-gradient(135deg, #ffd9a8, #ff9ba4 50%, #f26773);
   color: #3b1a24;
 }
 /* アイコンの3人(水色・ピンク・オレンジ)をモチーフにした装飾 */
