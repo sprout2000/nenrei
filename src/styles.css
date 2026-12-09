@@ -3,8 +3,10 @@
   --card: #fff;
   --text: #2b2622;
   --sub: #6b625a;
-  --accent: #c2410c;
-  --on-accent: #fff;
+  --accent: #f48fb1; /* 塗り(選択中の日付など) */
+  --on-accent: #3b1a24; /* 塗りの上の文字 */
+  --accent-display: #e4577f; /* 大きな数字(年齢) */
+  --accent-ink: #c2275a; /* 小さな文字・枠線 */
   --border: #e6e0d8;
   color-scheme: light dark;
 }
@@ -14,8 +16,10 @@
     --card: #231f1b;
     --text: #efe9e2;
     --sub: #aaa095;
-    --accent: #ff9a5c;
-    --on-accent: #2b1204;
+    --accent: #ff8fa3;
+    --on-accent: #2a0b14;
+    --accent-display: #ff8fa3;
+    --accent-ink: #ff8fa3;
     --border: #3a342d;
   }
 }
@@ -53,7 +57,7 @@ button {
 }
 .error { color: #d33; margin: 8px 0 0; font-size: 0.9rem; }
 .hero { text-align: center; }
-.age .num { font-size: 4rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.age .num { font-size: 4rem; font-weight: 700; color: var(--accent-display); line-height: 1; }
 .age .unit { font-size: 1.4rem; margin-left: 4px; }
 .hero p { margin: 6px 0 0; color: var(--sub); }
 dl { margin: 0; }
@@ -78,7 +82,7 @@ dd { margin: 0; font-weight: 600; }
 .dp-title { flex: 1; text-align: center; font-weight: 700; }
 .dp-title small { font-weight: 400; color: var(--sub); margin-left: 2px; }
 .dp-nav-btn {
-  background: transparent; color: var(--accent); border: 1px solid var(--border);
+  background: transparent; color: var(--accent-ink); border: 1px solid var(--border);
   padding: 6px 8px; font-size: 0.85rem; min-width: 40px;
 }
 .dp-nav-btn:disabled, .dp-day:disabled { opacity: 0.3; cursor: default; }
@@ -87,8 +91,8 @@ dd { margin: 0; font-weight: 600; }
 .dp-day {
   background: transparent; color: var(--text); padding: 8px 0; border-radius: 8px; text-align: center;
 }
-.dp-day.today { outline: 1px solid var(--accent); }
-.dp-day.sel { background: var(--accent); color: var(--on-accent); }
+.dp-day.today { outline: 1px solid var(--accent-ink); }
+.dp-day.sel { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 
 /* ---- ハンバーガーメニュー ---- */
 .menu-btn {
@@ -119,9 +123,9 @@ dd { margin: 0; font-weight: 600; }
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 12px;
   padding: calc(env(safe-area-inset-top) + 20px) 16px 20px;
-  /* アイコンの肌色・オレンジ・ピンクをモチーフにした背景 */
-  background: linear-gradient(135deg, #ffe08a, #ffb27a 55%, #f78fb3);
-  color: #3b2417;
+  /* アイコンのピンクを中心に、肌色とオレンジをなじませた背景 */
+  background: linear-gradient(135deg, #ffd9a8, #ff9bb8 50%, #f2678f);
+  color: #3b1a24;
 }
 /* アイコンの3人(水色・ピンク・オレンジ)をモチーフにした装飾 */
 .banner::after {
