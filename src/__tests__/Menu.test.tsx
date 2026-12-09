@@ -1,0 +1,74 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import Menu from '../components/Menu';
+
+const openBtn = () => screen.getByRole('button', { name: 'メニューを開く' });
+
+async function openDrawer() {
+  const user = userEvent.setup();
+  render(<Menu />);
+  await user.click(openBtn());
+  return user;
+}
+
+describe('Menu', () => {
+  it('最初はドロワーが閉じている', () => {
+    render(<Menu />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(openBtn()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('開くとアプリ名とバージョンが表示される', async () => {
+    await openDrawer();
+    const drawer = screen.getByRole('dialog', { name: 'メニュー' });
+    expect(drawer).toHaveTextContent('年齢計算');
+    expect(drawer).toHaveTextContent(`バージョン ${__APP_VERSION__}`);
+    expect(openBtn()).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('背景を押すと閉じるが、ドロワー内では閉じない', async () => {
+    const user = await openDrawer();
+    await user.click(screen.getByRole('dialog', { name: 'メニュー' }));
+    expect(screen.getByRole('dialog', { name: 'メニュー' })).toBeInTheDocument();
+    await user.click(document.querySelector('.drawer-backdrop')!);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('Escape でドロワーが閉じる', async () => {
+    const user = await openDrawer();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('「このアプリを共有」で QR コードのモーダルに切り替わる', async () => {
+    const user = await openDrawer();
+    await user.click(screen.getByRole('button', { name: 'このアプリを共有' }));
+    expect(screen.queryByRole('dialog', { name: 'メニュー' })).not.toBeInTheDocument();
+    const modal = screen.getByRole('dialog', { name: 'このアプリを共有' });
+    expect(modal).toHaveAttribute('aria-modal', 'true');
+    expect(modal.querySelector('svg')).toBeInTheDocument();
+    expect(modal).toHaveTextContent('https://sprout2000.github.io/nenrei');
+  });
+
+  it('モーダルは「閉じる」・背景・Escape で閉じる', async () => {
+    const user = await openDrawer();
+    const share = async () => {
+      await user.click(openBtn());
+      await user.click(screen.getByRole('button', { name: 'このアプリを共有' }));
+    };
+    await user.click(screen.getByRole('button', { name: 'このアプリを共有' }));
+    await user.click(screen.getByRole('button', { name: '閉じる' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await share();
+    await user.click(screen.getByRole('dialog', { name: 'このアプリを共有' }));
+    expect(screen.getByRole('dialog', { name: 'このアプリを共有' })).toBeInTheDocument();
+    await user.click(document.querySelector('.modal-backdrop')!);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await share();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
