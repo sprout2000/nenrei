@@ -8,5 +8,11 @@ npm run dev                      # 開発
 npm run build && npm run preview # PWA(Service Worker)の動作確認はこちら
 ```
 
+```bash
+npm test           # テスト + カバレッジ（コンソール表示と coverage/index.html）
+npm run test:watch # 監視モード
+```
+
+- テストは `src/__tests__/` にあります（Vitest + Testing Library）。
 - インストールは HTTPS または localhost で可能です。
 - アイコンは `public/` のシンプルな仮アイコンです。差し替えてください。

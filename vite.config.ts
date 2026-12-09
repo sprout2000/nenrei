@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -10,6 +11,19 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/__tests__/setup.ts'],
+      include: ['src/__tests__/**/*.test.{ts,tsx}'],
+      restoreMocks: true,
+      coverage: {
+        provider: 'v8',
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/__tests__/**', 'src/main.tsx', 'src/env.d.ts'],
+        reporter: ['text', 'html', 'lcov'],
+        reportsDirectory: 'coverage',
+      },
+    },
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
     },
