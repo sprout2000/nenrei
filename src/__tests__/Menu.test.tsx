@@ -71,4 +71,12 @@ describe('Menu', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('「このアプリを共有」にアイコンが付き、ボタン名はテキストのまま', async () => {
+    await openDrawer();
+    const btn = screen.getByRole('button', { name: 'このアプリを共有' });
+    const icon = btn.querySelector('svg.menu-icon');
+    expect(icon).toBeInTheDocument();
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
 });

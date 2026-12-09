@@ -4,6 +4,29 @@ import { APP_ICON } from '../lib/assets';
 
 const SHARE_URL = 'https://sprout2000.github.io/nenrei';
 
+/** 共有アイコン(装飾。ボタン名はテキストで伝わる) */
+function ShareIcon() {
+  return (
+    <svg
+      className="menu-icon"
+      viewBox="0 0 24 24"
+      width={20}
+      height={20}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="5.5" r="2.5" />
+      <circle cx="18" cy="18.5" r="2.5" />
+      <path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" />
+    </svg>
+  );
+}
+
 export default function Menu() {
   // 同時に開くのは 1 つだけ
   const [view, setView] = useState<'closed' | 'drawer' | 'qr'>('closed');
@@ -56,6 +79,7 @@ export default function Menu() {
                     setView('qr');
                   }}
                 >
+                  <ShareIcon />
                   このアプリを共有
                 </button>
               </li>
