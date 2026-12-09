@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import Menu from '../components/Menu';
+
+vi.mock('../lib/reload', () => ({ forceReload: vi.fn() }));
+import { forceReload } from '../lib/reload';
 
 const openBtn = () => screen.getByRole('button', { name: 'メニューを開く' });
 
@@ -78,5 +81,13 @@ describe('Menu', () => {
     const icon = btn.querySelector('svg.menu-icon');
     expect(icon).toBeInTheDocument();
     expect(icon).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('「アプリを再読み込み」で強制再読み込みを呼ぶ', async () => {
+    const user = await openDrawer();
+    const btn = screen.getByRole('button', { name: 'アプリを再読み込み' });
+    expect(btn.querySelector('svg.menu-icon')).toHaveAttribute('aria-hidden', 'true');
+    await user.click(btn);
+    expect(forceReload).toHaveBeenCalledTimes(1);
   });
 });

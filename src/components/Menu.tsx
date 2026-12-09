@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { APP_ICON } from '../lib/assets';
+import { forceReload } from '../lib/reload';
 
 const SHARE_URL = 'https://sprout2000.github.io/nenrei';
 
-/** 共有アイコン(装飾。ボタン名はテキストで伝わる) */
-function ShareIcon() {
+/** メニュー項目のアイコン(装飾。ボタン名はテキストで伝わる) */
+function MenuIcon({ children }: { children: ReactNode }) {
   return (
     <svg
       className="menu-icon"
@@ -19,13 +20,26 @@ function ShareIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="6" cy="12" r="2.5" />
-      <circle cx="18" cy="5.5" r="2.5" />
-      <circle cx="18" cy="18.5" r="2.5" />
-      <path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" />
+      {children}
     </svg>
   );
 }
+
+const ShareIcon = () => (
+  <MenuIcon>
+    <circle cx="6" cy="12" r="2.5" />
+    <circle cx="18" cy="5.5" r="2.5" />
+    <circle cx="18" cy="18.5" r="2.5" />
+    <path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" />
+  </MenuIcon>
+);
+
+const ReloadIcon = () => (
+  <MenuIcon>
+    <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+    <path d="M20 4v5h-5" />
+  </MenuIcon>
+);
 
 export default function Menu() {
   // 同時に開くのは 1 つだけ
@@ -81,6 +95,12 @@ export default function Menu() {
                 >
                   <ShareIcon />
                   このアプリを共有
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => void forceReload()}>
+                  <ReloadIcon />
+                  アプリを再読み込み
                 </button>
               </li>
             </ul>
