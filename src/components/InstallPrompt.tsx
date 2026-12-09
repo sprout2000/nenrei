@@ -1,6 +1,6 @@
-import { useInstallPrompt } from '../hooks/useInstallPrompt';
-import { APP_ICON } from '../lib/assets';
-import './InstallPrompt.css';
+import { useInstallPrompt } from "../hooks/useInstallPrompt";
+import { APP_ICON } from "../lib/assets";
+import "./InstallPrompt.css";
 
 export default function InstallPrompt() {
   const { visible, install, dismiss } = useInstallPrompt();
@@ -17,7 +17,12 @@ export default function InstallPrompt() {
       <button type="button" className="install-btn" onClick={install}>
         インストール
       </button>
-      <button type="button" className="install-close" onClick={dismiss} aria-label="閉じる">
+      <button
+        type="button"
+        className="install-close"
+        onClick={dismiss}
+        aria-label="閉じる"
+      >
         ×
       </button>
     </div>

@@ -1,11 +1,20 @@
-import { useMemo, useState } from 'react';
-import DatePicker from './components/DatePicker';
-import Menu from './components/Menu';
-import { APP_ICON } from './lib/assets';
-import { readStorage, writeStorage } from './lib/storage';
-import { MIN_DATE, calcAge, eto, parseISO, toISO, toWareki, today, type YMD } from './lib/calendar';
+import { useMemo, useState } from "react";
+import DatePicker from "./components/DatePicker";
+import Menu from "./components/Menu";
+import { APP_ICON } from "./lib/assets";
+import {
+  calcAge,
+  eto,
+  MIN_DATE,
+  parseISO,
+  today,
+  toISO,
+  toWareki,
+  type YMD,
+} from "./lib/calendar";
+import { readStorage, writeStorage } from "./lib/storage";
 
-const STORAGE_KEY = 'birthdate';
+const STORAGE_KEY = "birthdate";
 
 /** 初期値: 現在50歳で4月1日生まれの人の生年月日 */
 function defaultBirth(): string {
@@ -32,7 +41,10 @@ function Info({ title, date }: { title: string; date: YMD }) {
       <h2>{title}</h2>
       <dl>
         <Row label="西暦" value={`${date.y}年${date.m}月${date.d}日`} />
-        <Row label="和暦" value={`${toWareki(date) ?? '—'}${date.m}月${date.d}日`} />
+        <Row
+          label="和暦"
+          value={`${toWareki(date) ?? "—"}${date.m}月${date.d}日`}
+        />
         <Row label="干支" value={`${e.kanshi}（${e.branch}・${e.animal}）`} />
       </dl>
     </section>
@@ -66,9 +78,17 @@ export default function App() {
           <label htmlFor="birth">生年月日</label>
           <span className="hint">タップして選択</span>
         </div>
-        <DatePicker id="birth" value={value} min={MIN_DATE} max={nowISO} onChange={onChange} />
+        <DatePicker
+          id="birth"
+          value={value}
+          min={MIN_DATE}
+          max={nowISO}
+          onChange={onChange}
+        />
         {value && !birth && (
-          <p className="error">明治元年（1868年1月25日）から今日までの日付を選んでください。</p>
+          <p className="error">
+            明治元年（1868年1月25日）から今日までの日付を選んでください。
+          </p>
         )}
       </section>
 
@@ -82,7 +102,9 @@ export default function App() {
             <p>数え年 {now.y - birth.y + 1}歳</p>
           </section>
           <Info title="生まれた日" date={birth} />
-          <p className="note">干支は立春ではなく、1月1日で切り替わる暦年で計算しています。</p>
+          <p className="note">
+            干支は立春ではなく、1月1日で切り替わる暦年で計算しています。
+          </p>
         </>
       )}
     </main>

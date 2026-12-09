@@ -5,20 +5,20 @@ export interface YMD {
 }
 
 /** 明治元年(新暦換算)の開始日。これより前は未対応 */
-export const MIN_DATE = '1868-01-25';
+export const MIN_DATE = "1868-01-25";
 
 const ERAS = [
-  { name: '令和', y: 2019, m: 5, d: 1 },
-  { name: '平成', y: 1989, m: 1, d: 8 },
-  { name: '昭和', y: 1926, m: 12, d: 25 },
-  { name: '大正', y: 1912, m: 7, d: 30 },
-  { name: '明治', y: 1868, m: 1, d: 25 },
+  { name: "令和", y: 2019, m: 5, d: 1 },
+  { name: "平成", y: 1989, m: 1, d: 8 },
+  { name: "昭和", y: 1926, m: 12, d: 25 },
+  { name: "大正", y: 1912, m: 7, d: 30 },
+  { name: "明治", y: 1868, m: 1, d: 25 },
 ] as const;
 
 const key = (v: YMD) => v.y * 10000 + v.m * 100 + v.d;
 
 export const toISO = ({ y, m, d }: YMD) =>
-  `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 export function parseISO(s: string): YMD | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
@@ -27,7 +27,8 @@ export function parseISO(s: string): YMD | null {
   const mo = Number(m[2]);
   const d = Number(m[3]);
   const dt = new Date(y, mo - 1, d);
-  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d)
+    return null;
   return { y, m: mo, d };
 }
 
@@ -42,7 +43,7 @@ export function toWareki(v: YMD): string | null {
   for (const e of ERAS) {
     if (k >= key(e)) {
       const n = v.y - e.y + 1;
-      return `${e.name}${n === 1 ? '元' : n}年`;
+      return `${e.name}${n === 1 ? "元" : n}年`;
     }
   }
   return null;
@@ -55,9 +56,35 @@ export function calcAge(birth: YMD, now: YMD): number {
   return age;
 }
 
-const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-const ANIMALS = ['ねずみ', 'うし', 'とら', 'うさぎ', 'たつ', 'へび', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'いのしし'];
+const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+const BRANCHES = [
+  "子",
+  "丑",
+  "寅",
+  "卯",
+  "辰",
+  "巳",
+  "午",
+  "未",
+  "申",
+  "酉",
+  "戌",
+  "亥",
+];
+const ANIMALS = [
+  "ねずみ",
+  "うし",
+  "とら",
+  "うさぎ",
+  "たつ",
+  "へび",
+  "うま",
+  "ひつじ",
+  "さる",
+  "とり",
+  "いぬ",
+  "いのしし",
+];
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 

@@ -19,20 +19,51 @@
   animation: install-toast-in 0.25s ease-out;
 }
 @keyframes install-toast-in {
-  from { transform: translateY(24px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .install-toast { animation: none; }
+  .install-toast {
+    animation: none;
+  }
 }
 
-.install-toast img { border-radius: 10px; flex: none; }
-.install-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.install-text strong { font-size: 0.95rem; }
-.install-text span { font-size: 0.78rem; color: var(--sub); }
+.install-toast img {
+  border-radius: 10px;
+  flex: none;
+}
+.install-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.install-text strong {
+  font-size: 0.95rem;
+}
+.install-text span {
+  font-size: 0.78rem;
+  color: var(--sub);
+}
 
-.install-btn { flex: none; padding: 8px 12px; font-size: 0.9rem; }
+.install-btn {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
 .install-close {
-  flex: none; width: 32px; height: 32px; padding: 0;
-  background: transparent; color: var(--sub); font-size: 1.2rem; line-height: 1;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 1.2rem;
+  line-height: 1;
 }

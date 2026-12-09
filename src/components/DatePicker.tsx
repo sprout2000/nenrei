@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { parseISO, toISO, toWareki, today } from '../lib/calendar';
+import { useEffect, useRef, useState } from "react";
+import { parseISO, today, toISO, toWareki } from "../lib/calendar";
 
 interface Props {
   id?: string;
@@ -9,7 +9,7 @@ interface Props {
   onChange: (v: string) => void;
 }
 
-const WEEK = ['日', '月', '火', '水', '木', '金', '土'];
+const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 const monthKey = (y: number, m: number) => y * 12 + (m - 1);
 
 export default function DatePicker({ id, value, min, max, onChange }: Props) {
@@ -48,13 +48,13 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === "Escape") setOpen(false);
     };
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -73,7 +73,7 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
       className="dp-nav-btn"
       disabled={clamp(curK + delta) === curK}
       onClick={() => goto(curK + delta)}
-      aria-label={`${Math.abs(delta / 12)}年${delta < 0 ? '前' : '後'}へ`}
+      aria-label={`${Math.abs(delta / 12)}年${delta < 0 ? "前" : "後"}へ`}
     >
       {label}
     </button>
@@ -81,8 +81,8 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
 
   const wareki = toWareki({ y: view.y, m: view.m, d: 1 });
   const triggerLabel = selected
-    ? `${selected.y}年${selected.m}月${selected.d}日（${toWareki(selected) ?? '—'}）`
-    : '日付を選択';
+    ? `${selected.y}年${selected.m}月${selected.d}日（${toWareki(selected) ?? "—"}）`
+    : "日付を選択";
 
   return (
     <div className="dp" ref={rootRef}>
@@ -100,13 +100,13 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
       {open && (
         <div className="dp-pop" role="dialog" aria-label="カレンダー">
           <div className="dp-row">
-            {yearBtn(-120, '−10年')}
-            {yearBtn(-12, '−1年')}
+            {yearBtn(-120, "−10年")}
+            {yearBtn(-12, "−1年")}
             <div className="dp-title">
               {view.y}年{wareki ? <small>（{wareki}）</small> : null}
             </div>
-            {yearBtn(12, '+1年')}
-            {yearBtn(120, '+10年')}
+            {yearBtn(12, "+1年")}
+            {yearBtn(120, "+10年")}
           </div>
 
           <div className="dp-row">
@@ -141,9 +141,13 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
               if (d === null) return <div key={`e${i}`} />;
               const iso = toISO({ y: view.y, m: view.m, d });
               const disabled = iso < min || iso > max;
-              const cls = ['dp-day', iso === value ? 'sel' : '', iso === todayISO ? 'today' : '']
+              const cls = [
+                "dp-day",
+                iso === value ? "sel" : "",
+                iso === todayISO ? "today" : "",
+              ]
                 .filter(Boolean)
-                .join(' ');
+                .join(" ");
               return (
                 <button
                   key={d}

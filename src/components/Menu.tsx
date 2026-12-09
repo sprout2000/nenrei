@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
-import { APP_ICON } from '../lib/assets';
-import { forceReload } from '../lib/reload';
+import { QRCodeSVG } from "qrcode.react";
+import { type ReactNode, useEffect, useState } from "react";
+import { APP_ICON } from "../lib/assets";
+import { forceReload } from "../lib/reload";
 
-const SHARE_URL = 'https://sprout2000.github.io/nenrei';
+const SHARE_URL = "https://sprout2000.github.io/nenrei";
 
 /** メニュー項目のアイコン(装飾。ボタン名はテキストで伝わる) */
 function MenuIcon({ children }: { children: ReactNode }) {
@@ -43,17 +43,17 @@ const ReloadIcon = () => (
 
 export default function Menu() {
   // 同時に開くのは 1 つだけ
-  const [view, setView] = useState<'closed' | 'drawer' | 'qr'>('closed');
-  const open = view === 'drawer';
-  const showQR = view === 'qr';
+  const [view, setView] = useState<"closed" | "drawer" | "qr">("closed");
+  const open = view === "drawer";
+  const showQR = view === "qr";
 
   useEffect(() => {
-    if (view === 'closed') return;
+    if (view === "closed") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setView('closed');
+      if (e.key === "Escape") setView("closed");
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [view]);
 
   return (
@@ -63,7 +63,7 @@ export default function Menu() {
         className="menu-btn"
         aria-label="メニューを開く"
         aria-expanded={open}
-        onClick={() => setView('drawer')}
+        onClick={() => setView("drawer")}
       >
         <span />
         <span />
@@ -71,7 +71,7 @@ export default function Menu() {
       </button>
 
       {open && (
-        <div className="drawer-backdrop" onClick={() => setView('closed')}>
+        <div className="drawer-backdrop" onClick={() => setView("closed")}>
           <nav
             className="drawer"
             role="dialog"
@@ -82,7 +82,9 @@ export default function Menu() {
               <img src={APP_ICON} alt="" width={56} height={56} />
               <div>
                 <div className="banner-title">年齢計算</div>
-                <div className="banner-version">バージョン {__APP_VERSION__}</div>
+                <div className="banner-version">
+                  バージョン {__APP_VERSION__}
+                </div>
               </div>
             </div>
             <ul className="menu-list">
@@ -90,7 +92,7 @@ export default function Menu() {
                 <button
                   type="button"
                   onClick={() => {
-                    setView('qr');
+                    setView("qr");
                   }}
                 >
                   <ShareIcon />
@@ -109,7 +111,7 @@ export default function Menu() {
       )}
 
       {showQR && (
-        <div className="modal-backdrop" onClick={() => setView('closed')}>
+        <div className="modal-backdrop" onClick={() => setView("closed")}>
           <div
             className="modal"
             role="dialog"
@@ -120,7 +122,7 @@ export default function Menu() {
             <h2>このアプリを共有</h2>
             <QRCodeSVG value={SHARE_URL} size={220} marginSize={4} />
             <p className="modal-url">{SHARE_URL}</p>
-            <button type="button" onClick={() => setView('closed')}>
+            <button type="button" onClick={() => setView("closed")}>
               閉じる
             </button>
           </div>

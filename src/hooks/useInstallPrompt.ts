@@ -1,19 +1,20 @@
-import { useState, useSyncExternalStore } from 'react';
-import { readStorage, writeStorage } from '../lib/storage';
+import { useState, useSyncExternalStore } from "react";
+import { readStorage, writeStorage } from "../lib/storage";
 
 /** lib.dom に未収録の beforeinstallprompt イベント */
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
-const DISMISS_KEY = 'install-prompt-dismissed-at';
+const DISMISS_KEY = "install-prompt-dismissed-at";
 const DISMISS_DAYS = 7; // 「閉じる」後、この日数は再表示しない
 
 // Android のみで表示する。デスクトップの Chrome でも確認したいときは false にする
 const ANDROID_ONLY = true;
 const enabled =
-  typeof navigator !== 'undefined' && (!ANDROID_ONLY || /Android/i.test(navigator.userAgent));
+  typeof navigator !== "undefined" &&
+  (!ANDROID_ONLY || /Android/i.test(navigator.userAgent));
 
 /*
  * beforeinstallprompt は React のマウント前に発火することがあるため、
@@ -32,12 +33,12 @@ const subscribe = (l: () => void) => {
 const getSnapshot = () => deferred;
 
 if (enabled) {
-  window.addEventListener('beforeinstallprompt', (e) => {
+  window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault(); // ブラウザ標準のミニバーを抑止し、自前のトーストを出す
     deferred = e as BeforeInstallPromptEvent;
     notify();
   });
-  window.addEventListener('appinstalled', () => {
+  window.addEventListener("appinstalled", () => {
     deferred = null;
     notify();
   });
@@ -66,7 +67,7 @@ export function useInstallPrompt() {
     try {
       await e.prompt();
       const { outcome } = await e.userChoice;
-      if (outcome === 'dismissed') rememberDismiss();
+      if (outcome === "dismissed") rememberDismiss();
     } finally {
       // イベントは1回しか使えない
       deferred = null;
