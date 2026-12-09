@@ -76,6 +76,7 @@ export default function Menu() {
       </button>
 
       {open && (
+        // biome-ignore lint/a11y/noStaticElementInteractions: 背景クリックで閉じるのは補助操作。キーボードは Escape と「閉じる」で閉じられる
         <div
           className="drawer-backdrop"
           role="presentation"
@@ -115,6 +116,7 @@ export default function Menu() {
       )}
 
       {showQR && (
+        // biome-ignore lint/a11y/noStaticElementInteractions: 背景クリックで閉じるのは補助操作。キーボードは Escape と「閉じる」で閉じられる
         <div
           className="modal-backdrop"
           role="presentation"
