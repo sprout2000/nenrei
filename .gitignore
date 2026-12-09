@@ -1,6 +1,5 @@
 dist
 node_modules
-coverage/tmp
-coverage/*.json
+coverage
 .env
 .DS_Store
