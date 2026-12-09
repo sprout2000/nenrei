@@ -22,7 +22,9 @@ const enabled =
  */
 let deferred: BeforeInstallPromptEvent | null = null;
 const listeners = new Set<() => void>();
-const notify = () => listeners.forEach((l) => l());
+const notify = () => {
+  for (const l of listeners) l();
+};
 
 const subscribe = (l: () => void) => {
   listeners.add(l);
@@ -62,7 +64,8 @@ export function useInstallPrompt() {
   };
 
   const install = async () => {
-    const e = deferred!; // トーストが見えているとき（= install を呼べるとき）は必ずある
+    // biome-ignore lint/style/noNonNullAssertion: トーストが見えているとき（= install を呼べるとき）は必ず deferred がある
+    const e = deferred!;
     setHidden(true);
     try {
       await e.prompt();

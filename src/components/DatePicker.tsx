@@ -17,7 +17,9 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
   const [open, setOpen] = useState(false);
 
   const selected = parseISO(value);
+  // biome-ignore lint/style/noNonNullAssertion: min / max は呼び出し側が必ず有効な YYYY-MM-DD を渡す
   const minD = parseISO(min)!;
+  // biome-ignore lint/style/noNonNullAssertion: 同上
   const maxD = parseISO(max)!;
   const minK = monthKey(minD.y, minD.m);
   const maxK = monthKey(maxD.y, maxD.m);
@@ -60,10 +62,7 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
 
   const first = new Date(view.y, view.m - 1, 1).getDay();
   const dayCount = new Date(view.y, view.m, 0).getDate();
-  const cells: (number | null)[] = [
-    ...Array.from({ length: first }, () => null),
-    ...Array.from({ length: dayCount }, (_, i) => i + 1),
-  ];
+  const days = Array.from({ length: dayCount }, (_, i) => i + 1);
   const todayISO = toISO(today());
 
   // コンポーネントにすると再描画のたびに作り直されてフォーカスが外れるため、JSX を返す関数にする
@@ -137,8 +136,7 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
                 {w}
               </div>
             ))}
-            {cells.map((d, i) => {
-              if (d === null) return <div key={`e${i}`} />;
+            {days.map((d) => {
               const iso = toISO({ y: view.y, m: view.m, d });
               const disabled = iso < min || iso > max;
               const cls = [
@@ -154,6 +152,8 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
                   type="button"
                   className={cls}
                   disabled={disabled}
+                  // 1 日の曜日に合わせて開始列を指定する（空白マスは作らない）
+                  style={d === 1 ? { gridColumnStart: first + 1 } : undefined}
                   onClick={() => {
                     onChange(iso);
                     setOpen(false);

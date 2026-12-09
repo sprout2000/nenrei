@@ -9,8 +9,13 @@ function freeze(y: number, m: number, d: number) {
   vi.setSystemTime(new Date(y, m - 1, d, 12));
 }
 
-const card = (title: string) =>
-  screen.getByRole("heading", { name: title }).closest("section")!;
+const card = (title: string) => {
+  const section = screen
+    .getByRole("heading", { name: title })
+    .closest("section");
+  if (!section) throw new Error(`${title} のカードが見つかりません`);
+  return section;
+};
 
 beforeEach(() => freeze(2026, 12, 9));
 afterEach(() => vi.useRealTimers());

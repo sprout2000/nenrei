@@ -67,7 +67,9 @@ describe("toWareki", () => {
   });
 
   it("MIN_DATE は明治元年の開始日", () => {
-    expect(toWareki(parseISO(MIN_DATE)!)).toBe("明治元年");
+    const min = parseISO(MIN_DATE);
+    expect(min).not.toBeNull();
+    expect(min && toWareki(min)).toBe("明治元年");
   });
 });
 
