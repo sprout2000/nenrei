@@ -15,4 +15,4 @@ npm run test:watch # 監視モード
 
 - テストは `src/__tests__/` にあります（Vitest + Testing Library）。
 - インストールは HTTPS または localhost で可能です。
-- アイコンは `public/` のシンプルな仮アイコンです。差し替えてください。
+- アイコンは `public/` にあります。差し替えるときは同名のファイルを置き換えてください。

@@ -141,4 +141,26 @@ describe('DatePicker', () => {
     await user.click(trigger());
     expect(dialog()).toHaveTextContent('2000年');
   });
+
+  it('年ボタンを押してもフォーカスが外れない（連続操作できる）', async () => {
+    const { user } = setup();
+    await user.click(trigger());
+    const btn = screen.getByRole('button', { name: '1年後へ' });
+    await user.click(btn);
+    expect(screen.getByRole('button', { name: '1年後へ' })).toBe(btn);
+    expect(btn).toHaveFocus();
+  });
+
+  it('値が未選択でも開け、今月を表示する', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 9, 12));
+    const user = userEvent.setup();
+    render(<DatePicker id="d" value="" min={MIN} max={MAX} onChange={vi.fn()} />);
+    await user.click(trigger());
+    expect(dialog()).toHaveTextContent('2026年');
+    expect(dialog()).toHaveTextContent('12月');
+    expect(screen.getByRole('button', { name: '9' })).toHaveClass('today');
+    expect(screen.getByRole('button', { name: '8' })).not.toHaveClass('today');
+    vi.useRealTimers();
+  });
 });

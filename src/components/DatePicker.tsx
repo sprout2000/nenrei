@@ -66,7 +66,8 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
   ];
   const todayISO = toISO(today());
 
-  const YearBtn = ({ delta, label }: { delta: number; label: string }) => (
+  // コンポーネントにすると再描画のたびに作り直されてフォーカスが外れるため、JSX を返す関数にする
+  const yearBtn = (delta: number, label: string) => (
     <button
       type="button"
       className="dp-nav-btn"
@@ -99,13 +100,13 @@ export default function DatePicker({ id, value, min, max, onChange }: Props) {
       {open && (
         <div className="dp-pop" role="dialog" aria-label="カレンダー">
           <div className="dp-row">
-            <YearBtn delta={-120} label="−10年" />
-            <YearBtn delta={-12} label="−1年" />
+            {yearBtn(-120, '−10年')}
+            {yearBtn(-12, '−1年')}
             <div className="dp-title">
               {view.y}年{wareki ? <small>（{wareki}）</small> : null}
             </div>
-            <YearBtn delta={12} label="+1年" />
-            <YearBtn delta={120} label="+10年" />
+            {yearBtn(12, '+1年')}
+            {yearBtn(120, '+10年')}
           </div>
 
           <div className="dp-row">

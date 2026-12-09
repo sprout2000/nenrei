@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { APP_ICON } from '../lib/assets';
+import { readStorage, writeStorage } from '../lib/storage';
 import './InstallPrompt.css';
 
 /** lib.dom に未収録の beforeinstallprompt イベント */
@@ -36,21 +38,11 @@ if (enabled) {
 }
 
 function dismissedRecently(): boolean {
-  try {
-    const t = Number(localStorage.getItem(DISMISS_KEY));
-    return t > 0 && Date.now() - t < DISMISS_DAYS * 24 * 60 * 60 * 1000;
-  } catch {
-    return false;
-  }
+  const t = Number(readStorage(DISMISS_KEY));
+  return t > 0 && Date.now() - t < DISMISS_DAYS * 24 * 60 * 60 * 1000;
 }
 
-function rememberDismiss() {
-  try {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
-  } catch {
-    /* 保存できない環境では無視 */
-  }
-}
+const rememberDismiss = () => writeStorage(DISMISS_KEY, String(Date.now()));
 
 export default function InstallPrompt() {
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(deferred);
@@ -87,7 +79,7 @@ export default function InstallPrompt() {
 
   return (
     <div className="install-toast" role="status" aria-live="polite">
-      <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width={40} height={40} />
+      <img src={APP_ICON} alt="" width={40} height={40} />
       <div className="install-text">
         <strong>年齢計算</strong>
         <span>ホーム画面に追加</span>

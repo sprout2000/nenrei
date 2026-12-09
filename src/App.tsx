@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import DatePicker from './components/DatePicker';
 import Menu from './components/Menu';
+import { APP_ICON } from './lib/assets';
+import { readStorage, writeStorage } from './lib/storage';
 import { MIN_DATE, calcAge, eto, parseISO, toISO, toWareki, today, type YMD } from './lib/calendar';
 
 const STORAGE_KEY = 'birthdate';
@@ -12,21 +14,7 @@ function defaultBirth(): string {
   return toISO({ y: n.y - 50 - (passed ? 0 : 1), m: 4, d: 1 });
 }
 
-function load(): string {
-  try {
-    return localStorage.getItem(STORAGE_KEY) ?? defaultBirth();
-  } catch {
-    return defaultBirth();
-  }
-}
-
-function save(v: string) {
-  try {
-    localStorage.setItem(STORAGE_KEY, v);
-  } catch {
-    /* 保存できない環境では無視 */
-  }
-}
+const load = () => readStorage(STORAGE_KEY) ?? defaultBirth();
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
@@ -56,19 +44,20 @@ export default function App() {
 
   const now = today();
   const nowISO = toISO(now);
-  const birth = useMemo(() => parseISO(value), [value]);
-  const valid = birth !== null && value >= MIN_DATE && value <= nowISO;
+  const parsed = useMemo(() => parseISO(value), [value]);
+  // 範囲内の有効な日付のときだけ値を持つ（それ以外は null）
+  const birth = parsed && value >= MIN_DATE && value <= nowISO ? parsed : null;
 
   const onChange = (v: string) => {
     setValue(v);
-    save(v);
+    writeStorage(STORAGE_KEY, v);
   };
 
   return (
     <main className="app">
       <Menu />
       <header className="head">
-        <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width={72} height={72} />
+        <img src={APP_ICON} alt="" width={72} height={72} />
         <h1>年齢計算</h1>
       </header>
 
@@ -78,12 +67,12 @@ export default function App() {
           <span className="hint">タップして選択</span>
         </div>
         <DatePicker id="birth" value={value} min={MIN_DATE} max={nowISO} onChange={onChange} />
-        {value && !valid && (
+        {value && !birth && (
           <p className="error">明治元年（1868年1月25日）から今日までの日付を選んでください。</p>
         )}
       </section>
 
-      {valid && birth && (
+      {birth && (
         <>
           <section className="card hero">
             <div className="age">

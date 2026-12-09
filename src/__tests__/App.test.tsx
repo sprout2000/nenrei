@@ -96,4 +96,13 @@ describe('App', () => {
     render(<App />);
     expect(screen.getByRole('button', { name: 'メニューを開く' })).toBeInTheDocument();
   });
+
+  it.each([
+    [3, 31, '1975年4月1日'],
+    [4, 1, '1976年4月1日'],
+  ])('初期値の境界: %i月%i日', (m, d, label) => {
+    vi.setSystemTime(new Date(2026, m - 1, d, 12));
+    render(<App />);
+    expect(screen.getByLabelText('生年月日')).toHaveTextContent(label);
+  });
 });
