@@ -123,9 +123,8 @@ dd { margin: 0; font-weight: 600; }
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 12px;
   padding: calc(env(safe-area-inset-top) + 20px) 16px 20px;
-  /* アイコンのピンクを中心に、肌色とオレンジをなじませた背景 */
-  background: linear-gradient(135deg, #ffd9a8, #ff9ba4 50%, #f26773);
-  color: #3b1a24;
+  background: linear-gradient(135deg, #2f5fd0, #1f3f9a);
+  color: #fff;
 }
 /* アイコンの3人(水色・ピンク・オレンジ)をモチーフにした装飾 */
 .banner::after {
@@ -137,9 +136,9 @@ dd { margin: 0; font-weight: 600; }
     radial-gradient(circle at 50% 74%, rgba(240, 96, 16, 0.45) 0 22px, transparent 23px);
 }
 .banner > * { position: relative; z-index: 1; }
-.banner img { border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.banner img { border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 .banner-title { font-size: 1.15rem; font-weight: 700; }
-.banner-version { font-size: 0.8rem; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+.banner-version { font-size: 0.8rem; font-weight: 400; opacity: 0.9; margin-top: 2px; }
 
 .menu-list { list-style: none; margin: 0; padding: 8px; }
 .menu-list button {
