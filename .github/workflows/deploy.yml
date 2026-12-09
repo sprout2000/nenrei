@@ -47,10 +47,14 @@ jobs:
 
       # gh-pages は別のクローンを作って push するため、checkout が設定した認証情報は使われない。
       # そのため、トークンを埋め込んだ URL を -r で渡す。
+      # コミッターは -u だと名前の [bot] を解釈できないため、git の環境変数で指定する。
       - name: Build and deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           npm run deploy -- \
-            -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+            -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
